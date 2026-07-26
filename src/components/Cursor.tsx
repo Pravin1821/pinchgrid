@@ -16,20 +16,20 @@ export const Cursor: React.FC<CursorProps> = ({ x, y, pinchDetected }) => {
           left: `${x * 100}%`,
           top: `${y * 100}%`,
         }}
-        animate={{
+animate={{
           scale: pinchDetected ? 0.75 : 1,
-          borderColor: pinchDetected ? '#10B981' : '#D7FF2F', // Emerald-green for pinch, neon-yellow for hover
+          borderColor: pinchDetected ? 'var(--success)' : 'var(--accent)',
           boxShadow: pinchDetected
-            ? '0 0 20px #10B981, inset 0 0 10px #10B981, 0 0 40px rgba(16, 185, 129, 0.4)'
-            : '0 0 20px #D7FF2F, inset 0 0 10px #D7FF2F, 0 0 40px rgba(215, 255, 47, 0.4)',
+            ? '0 0 20px var(--success), inset 0 0 10px var(--success), 0 0 40px rgba(var(--success-rgb), 0.4)'
+            : '0 0 20px var(--accent), inset 0 0 10px var(--accent), 0 0 40px rgba(var(--accent-rgb), 0.4)',
         }}
         transition={{ type: 'spring', stiffness: 450, damping: 28 }}
       >
         {/* Core tracking dot */}
         <motion.div
           className="w-2.5 h-2.5 rounded-full"
-          animate={{
-            backgroundColor: pinchDetected ? '#10B981' : '#D7FF2F',
+animate={{
+            backgroundColor: pinchDetected ? 'var(--success)' : 'var(--accent)',
             scale: pinchDetected ? 1.35 : 1,
           }}
           transition={{ type: 'spring', stiffness: 500, damping: 22 }}
@@ -38,7 +38,7 @@ export const Cursor: React.FC<CursorProps> = ({ x, y, pinchDetected }) => {
         {/* Radar-like expansion wave ripple when pinch is held */}
         {pinchDetected && (
           <motion.div
-            className="absolute inset-0 rounded-full border border-[#10B981]"
+            className="absolute inset-0 rounded-full border border-[var(--success)]"
             initial={{ scale: 1, opacity: 1 }}
             animate={{ scale: 2.3, opacity: 0 }}
             transition={{ duration: 0.6, repeat: Infinity, ease: 'easeOut' }}

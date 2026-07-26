@@ -11,6 +11,7 @@ import {
   playVictorySound,
   playResetSound,
 } from '@/utils/synth';
+import { getThemeColor } from '@/utils/theme';
 import {
   Play,
   Camera,
@@ -52,7 +53,7 @@ export const generateProceduralImage = (
 
     // Neon grid floor (perspective lines in the bottom half)
     const midY = height * 0.65;
-    ctx.strokeStyle = '#ff007f';
+    ctx.strokeStyle = getThemeColor('--danger');
     ctx.lineWidth = 1.5;
 
     // Horizon line
@@ -89,9 +90,9 @@ export const generateProceduralImage = (
 
     const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
     sunGrad.addColorStop(0.1, '#fbee22');
-    sunGrad.addColorStop(1, '#ff007f');
+    sunGrad.addColorStop(1, 'var(--danger)');
     
-    ctx.shadowColor = '#ff007f';
+    ctx.shadowColor = getThemeColor('--danger');
     ctx.shadowBlur = 30;
     ctx.fillStyle = sunGrad;
     ctx.beginPath();
@@ -114,6 +115,7 @@ export const generateProceduralImage = (
     ctx.fillRect(0, 0, width, height);
 
     // Green Background Grid
+    // TODO: still has hardcoded rgba fallback
     ctx.strokeStyle = 'rgba(16, 185, 129, 0.08)';
     ctx.lineWidth = 1;
     const size = 25;
@@ -133,13 +135,14 @@ export const generateProceduralImage = (
     // Binary code rains falling down
     ctx.font = '12px monospace';
     ctx.shadowBlur = 6;
-    ctx.shadowColor = '#10B981';
+    ctx.shadowColor = getThemeColor('--success');
 
     for (let col = 15; col < width; col += 35) {
       const length = 6 + Math.floor(Math.random() * 12);
       const startY = Math.random() * height;
       for (let i = 0; i < length; i++) {
         const char = Math.random() > 0.5 ? '1' : '0';
+        // TODO: still has hardcoded rgba fallback
         ctx.fillStyle = `rgba(16, 185, 129, ${1 - i / length})`;
         ctx.fillText(char, col, (startY + i * 16) % height);
       }
@@ -148,13 +151,13 @@ export const generateProceduralImage = (
 
     // Glowing core text
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = '#10B981';
+    ctx.shadowColor = getThemeColor('--success');
     ctx.shadowBlur = 20;
     ctx.font = 'bold 30px monospace';
     ctx.textAlign = 'center';
     ctx.fillText('CYBER_SYS_DECRYPT', width / 2, height / 2 - 10);
     ctx.font = '14px monospace';
-    ctx.fillStyle = '#10B981';
+    ctx.fillStyle = getThemeColor('--success');
     ctx.fillText('STATUS: ENCRYPTED // SLICE CORE TO EXTRACT', width / 2, height / 2 + 20);
     ctx.shadowBlur = 0;
   } else {
@@ -166,6 +169,7 @@ export const generateProceduralImage = (
     ctx.fillRect(0, 0, width, height);
 
     // Grid lines
+    // TODO: still has hardcoded rgba fallback
     ctx.strokeStyle = 'rgba(0, 240, 255, 0.15)';
     ctx.lineWidth = 1;
     const step = 35;
@@ -183,16 +187,16 @@ export const generateProceduralImage = (
     }
 
     // Geometric neon overlay shapes
-    ctx.shadowColor = '#00f0ff';
+    ctx.shadowColor = getThemeColor('--accent-secondary');
     ctx.shadowBlur = 15;
-    ctx.strokeStyle = '#00f0ff';
+    ctx.strokeStyle = getThemeColor('--accent-secondary');
     ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.arc(width / 2, height / 2, Math.min(width, height) * 0.25, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = '#ff007f';
-    ctx.shadowColor = '#ff007f';
+    ctx.strokeStyle = getThemeColor('--danger');
+    ctx.shadowColor = getThemeColor('--danger');
     ctx.shadowBlur = 15;
     ctx.beginPath();
     // Inner triangle
@@ -377,7 +381,7 @@ export const GameContainer: React.FC = () => {
           particleCount: 180,
           spread: 90,
           origin: { y: 0.55 },
-          colors: ['#D7FF2F', '#00f0ff', '#ff007f', '#10B981'],
+          colors: ['var(--accent)', 'var(--accent-secondary)', 'var(--danger)', 'var(--success)'],
         });
       });
     }
@@ -577,8 +581,8 @@ export const GameContainer: React.FC = () => {
       {/* --- HUD HEADER BAR --- */}
       <header className="w-full max-w-7xl px-6 py-4 flex justify-between items-center z-20 border-b border-white/5 relative">
         <div className="flex items-center gap-3">
-          <Cpu className="w-6 h-6 text-[#D7FF2F] animate-pulse" />
-          <h1 className="text-lg font-black tracking-[0.25em] text-[#D7FF2F]">
+          <Cpu className="w-6 h-6 text-[var(--accent)] animate-pulse" />
+          <h1 className="text-lg font-black tracking-[0.25em] text-[var(--accent)]">
             CYBER_PUZZLE.AI
           </h1>
         </div>
@@ -587,7 +591,7 @@ export const GameContainer: React.FC = () => {
           {/* Controls status */}
           <div className="hidden md:flex items-center gap-2 border border-white/10 px-3 py-1.5 rounded-full bg-white/5">
             <span className="text-gray-400">INPUT:</span>
-            <span className="text-[#D7FF2F]">
+            <span className="text-[var(--accent)]">
               {controlMode === 'hand' ? 'AI_WEBCAM_GESTURE' : 'MANUAL_MOUSE'}
             </span>
           </div>
@@ -615,7 +619,7 @@ export const GameContainer: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-2xl bg-[#09090b]/80 border border-white/10 p-8 rounded-3xl shadow-[0_0_50px_rgba(215,255,47,0.03)] backdrop-blur-md flex flex-col gap-8"
+              className="w-full max-w-2xl bg-[#09090b]/80 border border-white/10 p-8 rounded-3xl shadow-[0_0_50px_rgba(var(--accent-rgb),0.03)] backdrop-blur-md flex flex-col gap-8"
             >
               {/* Heading */}
               <div className="text-center">
@@ -655,7 +659,7 @@ export const GameContainer: React.FC = () => {
                     }}
                     className={`flex items-center justify-center gap-3 p-4 rounded-xl border text-xs font-bold tracking-wider transition-all ${
                       controlMode === 'hand'
-                        ? 'bg-[#D7FF2F] text-black border-[#D7FF2F] shadow-[0_0_20px_rgba(215,255,47,0.35)]'
+                        ? 'bg-[var(--accent)] text-black border-[var(--accent)] shadow-[0_0_20px_rgba(var(--accent-rgb),0.35)]'
                         : 'bg-white/5 border-white/10 hover:border-white/20 text-gray-400 hover:text-white'
                     }`}
                   >
@@ -687,7 +691,7 @@ export const GameContainer: React.FC = () => {
                         }}
                         className={`flex flex-col items-center justify-center py-3.5 px-2 rounded-xl border transition-all ${
                           active
-                            ? 'bg-[#D7FF2F]/10 border-[#D7FF2F] text-[#D7FF2F] shadow-[0_0_15px_rgba(215,255,47,0.15)]'
+                            ? 'bg-[var(--accent)]/10 border-[var(--accent)] text-[var(--accent)] shadow-[0_0_15px_rgba(var(--accent-rgb),0.15)]'
                             : 'bg-white/5 border-white/10 hover:border-white/20 text-gray-400 hover:text-white'
                         }`}
                       >
@@ -761,7 +765,7 @@ export const GameContainer: React.FC = () => {
                           }}
                           className={`py-2 px-3 text-[10px] uppercase font-bold tracking-wider border rounded-lg transition-all ${
                             isActive
-                              ? 'bg-[#D7FF2F]/10 border-[#D7FF2F] text-[#D7FF2F]'
+                              ? 'bg-[var(--accent)]/10 border-[var(--accent)] text-[var(--accent)]'
                               : 'bg-white/5 border-white/5 hover:border-white/15 text-gray-400 hover:text-white'
                           }`}
                         >
@@ -776,7 +780,7 @@ export const GameContainer: React.FC = () => {
               {/* Start Button */}
               <button
                 onClick={handleStartInitialization}
-                className="mt-4 w-full py-4 rounded-xl bg-gradient-to-r from-[#D7FF2F] to-[#c2e62a] text-black font-black tracking-[0.2em] uppercase text-sm shadow-[0_0_30px_rgba(215,255,47,0.3)] hover:shadow-[0_0_40px_rgba(215,255,47,0.45)] hover:scale-[1.01] active:scale-95 transition-all"
+                className="mt-4 w-full py-4 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[#c2e62a] text-black font-black tracking-[0.2em] uppercase text-sm shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] hover:shadow-[0_0_40px_rgba(var(--accent-rgb),0.45)] hover:scale-[1.01] active:scale-95 transition-all"
               >
                 INITIATE CORE PROTOCOL
               </button>
@@ -794,7 +798,7 @@ export const GameContainer: React.FC = () => {
             >
               {/* Instructions */}
               <div className="text-center">
-                <h2 className="text-2xl font-black tracking-widest text-[#D7FF2F] uppercase">
+                <h2 className="text-2xl font-black tracking-widest text-[var(--accent)] uppercase">
                   {imageSource === 'webcam' ? 'ALIGN CAMERA CORE' : 'COMPILING ARTWORK MATRIX'}
                 </h2>
                 <p className="text-xs text-gray-500 tracking-wider mt-1">
@@ -817,11 +821,11 @@ export const GameContainer: React.FC = () => {
                       muted
                     />
                     {/* Scanning Line overlay */}
-                    <div className="absolute left-0 w-full h-1 bg-[#D7FF2F] opacity-30 shadow-[0_0_10px_#D7FF2F] animate-[scan_2.5s_ease-in-out_infinite]" />
+                    <div className="absolute left-0 w-full h-1 bg-[var(--accent)] opacity-30 shadow-[0_0_10px_var(--accent)] animate-[scan_2.5s_ease-in-out_infinite]" />
                     
                     {/* Crosshair Target */}
                     <div className="absolute w-24 h-24 border border-white/20 pointer-events-none rounded-full flex items-center justify-center">
-                      <div className="w-2 h-2 bg-[#D7FF2F] rounded-full animate-ping" />
+                      <div className="w-2 h-2 bg-[var(--accent)] rounded-full animate-ping" />
                     </div>
                   </>
                 ) : (
@@ -833,7 +837,7 @@ export const GameContainer: React.FC = () => {
                         alt="Procedural Vector preview"
                         className="w-full h-full object-cover animate-pulse"
                       />
-                      <div className="absolute left-0 w-full h-1.5 bg-cyan-400 opacity-60 shadow-[0_0_12px_#00f0ff] animate-[scan_2s_ease-in-out_infinite]" />
+                      <div className="absolute left-0 w-full h-1.5 bg-cyan-400 opacity-60 shadow-[0_0_12px_var(--accent-secondary)] animate-[scan_2s_ease-in-out_infinite]" />
                     </div>
                   </div>
                 )}
@@ -847,7 +851,7 @@ export const GameContainer: React.FC = () => {
                       exit={{ opacity: 0, scale: 1.5 }}
                       className="absolute inset-0 bg-black/60 flex items-center justify-center z-30"
                     >
-                      <span className="text-8xl font-black text-[#D7FF2F] drop-shadow-[0_0_20px_#D7FF2F] tracking-tighter">
+                      <span className="text-8xl font-black text-[var(--accent)] drop-shadow-[0_0_20px_var(--accent)] tracking-tighter">
                         {countdown}
                       </span>
                     </motion.div>
@@ -871,7 +875,7 @@ export const GameContainer: React.FC = () => {
                       setCountdown(3);
                     }}
                     disabled={!cameraActive || countdown !== null}
-                    className="flex-1 py-3.5 rounded-xl bg-[#D7FF2F] text-black font-black uppercase text-xs tracking-wider shadow-[0_0_25px_rgba(215,255,47,0.3)] hover:shadow-[0_0_35px_rgba(215,255,47,0.5)] active:scale-95 transition-all disabled:opacity-50"
+                    className="flex-1 py-3.5 rounded-xl bg-[var(--accent)] text-black font-black uppercase text-xs tracking-wider shadow-[0_0_25px_rgba(var(--accent-rgb),0.3)] hover:shadow-[0_0_35px_rgba(var(--accent-rgb),0.5)] active:scale-95 transition-all disabled:opacity-50"
                   >
                     CAPTURE IN 3s
                   </button>
@@ -881,7 +885,7 @@ export const GameContainer: React.FC = () => {
                       playClickSound();
                       captureAndSliceImage();
                     }}
-                    className="flex-1 py-3.5 rounded-xl bg-cyan-400 text-black font-black uppercase text-xs tracking-wider shadow-[0_0_25px_rgba(0,240,255,0.3)] hover:shadow-[0_0_35px_rgba(0,240,255,0.5)] active:scale-95 transition-all"
+                    className="flex-1 py-3.5 rounded-xl bg-cyan-400 text-black font-black uppercase text-xs tracking-wider shadow-[0_0_25px_rgba(var(--accent-secondary-rgb),0.3)] hover:shadow-[0_0_35px_rgba(var(--accent-secondary-rgb),0.5)] active:scale-95 transition-all"
                   >
                     CONFIRM & DECRYPT
                   </button>
@@ -919,7 +923,7 @@ export const GameContainer: React.FC = () => {
                     <Zap className="w-3.5 h-3.5 text-yellow-400" />
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-[#D7FF2F] drop-shadow-[0_0_6px_rgba(215,255,47,0.3)]">
+                    <span className="text-3xl font-black text-[var(--accent)] drop-shadow-[0_0_6px_rgba(var(--accent-rgb),0.3)]">
                       {score}
                     </span>
                     <span className="text-xs text-gray-500 font-bold">
@@ -935,7 +939,7 @@ export const GameContainer: React.FC = () => {
                   </div>
                   <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden border border-white/10">
                     <div
-                      className="bg-[#D7FF2F] h-full shadow-[0_0_8px_#D7FF2F] transition-all duration-300"
+                      className="bg-[var(--accent)] h-full shadow-[0_0_8px_var(--accent)] transition-all duration-300"
                       style={{
                         width: `${
                           (pieces.filter((p) => p.currentIdx === p.correctIdx).length /
@@ -986,9 +990,9 @@ export const GameContainer: React.FC = () => {
 
                     let borderStyle = 'border-white/10';
                     if (isSelected) {
-                      borderStyle = 'border-[#10B981] z-20 shadow-[0_0_20px_#10B981] ring-2 ring-[#10B981] scale-[0.98]';
+                      borderStyle = 'border-[var(--success)] z-20 shadow-[0_0_20px_var(--success)] ring-2 ring-[var(--success)] scale-[0.98]';
                     } else if (isHovered && controlMode === 'hand') {
-                      borderStyle = 'border-[#D7FF2F] z-10 shadow-[0_0_15px_#D7FF2F] scale-[0.99]';
+                      borderStyle = 'border-[var(--accent)] z-10 shadow-[0_0_15px_var(--accent)] scale-[0.99]';
                     }
 
                     return (
@@ -1051,7 +1055,7 @@ export const GameContainer: React.FC = () => {
 
                       {!handsReady && (
                         <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center text-center p-3">
-                          <span className="w-5 h-5 border-2 border-t-transparent border-[#D7FF2F] rounded-full animate-spin mb-2" />
+                          <span className="w-5 h-5 border-2 border-t-transparent border-[var(--accent)] rounded-full animate-spin mb-2" />
                           <span className="text-[10px] text-gray-400 font-bold">LOADING HAND MODELS...</span>
                         </div>
                       )}
@@ -1072,7 +1076,7 @@ export const GameContainer: React.FC = () => {
                     <p>
                       Click once on a piece to select/lift it (highlighted in emerald green), then click another piece to swap their positions.
                     </p>
-                    <div className="flex items-center gap-1.5 p-2.5 bg-[#D7FF2F]/5 border border-[#D7FF2F]/20 rounded-xl text-[#D7FF2F] text-[10px] font-bold mt-1">
+                    <div className="flex items-center gap-1.5 p-2.5 bg-[var(--accent)]/5 border border-[var(--accent)]/20 rounded-xl text-[var(--accent)] text-[10px] font-bold mt-1">
                       <HelpCircle className="w-4 h-4 flex-shrink-0" />
                       <span>Swap pieces into their correct sequence!</span>
                     </div>
@@ -1107,8 +1111,8 @@ export const GameContainer: React.FC = () => {
         <svg className="fixed inset-0 pointer-events-none z-[90]">
           <defs>
             <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="1" />
-              <stop offset="100%" stopColor="#D7FF2F" stopOpacity="1" />
+              <stop offset="0%" stopColor="var(--success)" stopOpacity="1" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="1" />
             </linearGradient>
           </defs>
           {(() => {
@@ -1135,16 +1139,16 @@ export const GameContainer: React.FC = () => {
                   strokeWidth="3.5"
                   className="opacity-90"
                   style={{
-                    filter: 'drop-shadow(0 0 10px #10B981) drop-shadow(0 0 4px #D7FF2F)',
+                    filter: 'drop-shadow(0 0 10px var(--success)) drop-shadow(0 0 4px var(--accent))',
                   }}
                 />
                 <circle
                   cx={startX}
                   cy={startY}
                   r="6.5"
-                  fill="#10B981"
+                  fill="var(--success)"
                   style={{
-                    filter: 'drop-shadow(0 0 8px #10B981)',
+                    filter: 'drop-shadow(0 0 8px var(--success))',
                   }}
                 />
               </>
@@ -1166,13 +1170,13 @@ export const GameContainer: React.FC = () => {
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="w-full max-w-md bg-[#09090b] border border-[#D7FF2F]/40 p-6 rounded-2xl flex flex-col relative shadow-[0_0_50px_rgba(215,255,47,0.15)] font-mono text-white"
+              className="w-full max-w-md bg-[#09090b] border border-[var(--accent)]/40 p-6 rounded-2xl flex flex-col relative shadow-[0_0_50px_rgba(var(--accent-rgb),0.15)] font-mono text-white"
             >
               {/* Glow Accent */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#D7FF2F]/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-24 h-24 bg-[var(--accent)]/10 rounded-full blur-2xl pointer-events-none" />
 
               <div className="text-center mb-6">
-                <div className="inline-flex p-3 rounded-full bg-[#D7FF2F]/10 border border-[#D7FF2F]/30 text-[#D7FF2F] mb-3 animate-bounce">
+                <div className="inline-flex p-3 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/30 text-[var(--accent)] mb-3 animate-bounce">
                   <Check className="w-8 h-8" />
                 </div>
                 <h3 className="text-2xl font-black tracking-widest text-white">
@@ -1195,7 +1199,7 @@ export const GameContainer: React.FC = () => {
                   <span className="text-[10px] text-gray-500 font-bold uppercase">
                     FINAL SCORE
                   </span>
-                  <span className="text-xl font-black text-[#D7FF2F] mt-0.5">{score}</span>
+                  <span className="text-xl font-black text-[var(--accent)] mt-0.5">{score}</span>
                 </div>
               </div>
 
@@ -1212,13 +1216,13 @@ export const GameContainer: React.FC = () => {
                     placeholder="SOLVER_ONE"
                     value={callsign}
                     onChange={(e) => setCallsign(e.target.value)}
-                    className="w-full bg-white/5 border border-white/15 focus:border-[#D7FF2F] px-4 py-3 rounded-xl outline-none transition-colors uppercase font-bold tracking-wider text-center text-[#D7FF2F] text-lg focus:shadow-[0_0_15px_rgba(215,255,47,0.15)]"
+                    className="w-full bg-white/5 border border-white/15 focus:border-[var(--accent)] px-4 py-3 rounded-xl outline-none transition-colors uppercase font-bold tracking-wider text-center text-[var(--accent)] text-lg focus:shadow-[0_0_15px_rgba(var(--accent-rgb),0.15)]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#D7FF2F] text-black font-black uppercase tracking-[0.2em] text-xs shadow-[0_0_20px_rgba(215,255,47,0.3)] hover:shadow-[0_0_30px_rgba(215,255,47,0.45)] transition-all"
+                  className="w-full py-4 rounded-xl bg-[var(--accent)] text-black font-black uppercase tracking-[0.2em] text-xs shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.45)] transition-all"
                 >
                   UPLOAD STATS TO GRID
                 </button>

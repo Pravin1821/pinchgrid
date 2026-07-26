@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { getThemeColor } from '@/utils/theme';
 
 export const useHandTracking = (
   videoElement: React.RefObject<HTMLVideoElement | null>,
@@ -34,9 +35,9 @@ export const useHandTracking = (
       ];
 
       // Draw lines
-      ctx.strokeStyle = '#10B981'; // Neon emerald green
+      ctx.strokeStyle = getThemeColor('--success'); // Neon emerald green
       ctx.lineWidth = 3;
-      ctx.shadowColor = '#10B981';
+      ctx.shadowColor = getThemeColor('--success');
       ctx.shadowBlur = 6;
       
       connections.forEach(([p1, p2]) => {
@@ -51,8 +52,8 @@ export const useHandTracking = (
       });
 
       // Draw joints
-      ctx.fillStyle = '#D7FF2F'; // Neon yellow-green
-      ctx.shadowColor = '#D7FF2F';
+      ctx.fillStyle = getThemeColor('--accent'); // Neon yellow-green
+      ctx.shadowColor = getThemeColor('--accent');
       ctx.shadowBlur = 8;
       landmarks.forEach((pt: any) => {
         ctx.beginPath();

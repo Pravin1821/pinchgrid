@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Play, List, Crosshair, Award, RotateCcw, Clock, Trophy, Target, Camera, Check } from 'lucide-react';
 import { playClickSound, playPinchSound, playSwapSound, playVictorySound, playResetSound } from '@/utils/synth';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getThemeColor } from '@/utils/theme';
 
 interface DifficultyConfig {
   id: string;
@@ -256,7 +257,7 @@ export default function App() {
         particleCount: 150,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#D7FF2F', '#00f0ff', '#ffffff', '#10B981']
+        colors: ['var(--accent)', 'var(--accent-secondary)', '#ffffff', 'var(--success)']
       });
     });
 
@@ -330,11 +331,11 @@ export default function App() {
         if (results.multiHandLandmarks && (window as any).drawConnectors && (window as any).drawLandmarks) {
           for (const landmarks of results.multiHandLandmarks) {
             (window as any).drawConnectors(canvasCtx, landmarks, (window as any).HAND_CONNECTIONS, { 
-              color: currentPhase === 'solve' ? '#10B981' : 'rgba(255, 255, 255, 0.45)', 
+              color: currentPhase === 'solve' ? 'var(--success)' : 'rgba(255, 255, 255, 0.45)', 
               lineWidth: currentPhase === 'solve' ? 3 : 1.5 
             });
             (window as any).drawLandmarks(canvasCtx, landmarks, { 
-              color: currentPhase === 'solve' ? '#D7FF2F' : '#10B981', 
+              color: currentPhase === 'solve' ? 'var(--accent)' : 'var(--success)', 
               lineWidth: currentPhase === 'solve' ? 2 : 1, 
               radius: currentPhase === 'solve' ? 4 : 2.5 
             });
@@ -350,17 +351,17 @@ export default function App() {
           const boxH = crop.height * height;
 
           // Glowing boundary box
-          canvasCtx.strokeStyle = '#D7FF2F';
+          canvasCtx.strokeStyle = getThemeColor('--accent');
           canvasCtx.lineWidth = 3;
-          canvasCtx.shadowColor = '#D7FF2F';
+          canvasCtx.shadowColor = getThemeColor('--accent');
           canvasCtx.shadowBlur = 12;
           canvasCtx.strokeRect(boxX, boxY, boxW, boxH);
 
           // Sweeping cyan scanning laser line
           const scanTime = (Date.now() % 2000) / 2000;
           const laserY = boxY + boxH * scanTime;
-          canvasCtx.strokeStyle = '#00f0ff';
-          canvasCtx.shadowColor = '#00f0ff';
+          canvasCtx.strokeStyle = getThemeColor('--accent-secondary');
+          canvasCtx.shadowColor = getThemeColor('--accent-secondary');
           canvasCtx.lineWidth = 2;
           canvasCtx.beginPath();
           canvasCtx.moveTo(boxX, laserY);
@@ -368,7 +369,7 @@ export default function App() {
           canvasCtx.stroke();
 
           // Label indicators
-          canvasCtx.fillStyle = '#D7FF2F';
+          canvasCtx.fillStyle = getThemeColor('--accent');
           canvasCtx.font = 'bold 14px monospace';
           canvasCtx.shadowBlur = 4;
           canvasCtx.fillText('PINCH TO CAPTURE', boxX, boxY - 10);
@@ -851,12 +852,12 @@ export default function App() {
           height: cursorPos.pinching ? '40px' : '60px',
         }}
       >
-        <div className={`absolute inset-0 rounded-full border-2 border-[#D7FF2F] transition-all duration-150 ${cursorPos.pinching ? 'bg-[#D7FF2F]/40 scale-75' : 'bg-transparent scale-100'} shadow-[0_0_15px_rgba(215,255,47,0.5)]`} />
+        <div className={`absolute inset-0 rounded-full border-2 border-[var(--accent)] transition-all duration-150 ${cursorPos.pinching ? 'bg-[var(--accent)]/40 scale-75' : 'bg-transparent scale-100'} shadow-[0_0_15px_rgba(var(--accent-rgb),0.5)]`} />
         {phase === 'solve' && draggedPiece && (
           <motion.div 
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1.15, opacity: 0.85 }}
-            className="absolute rounded-xl overflow-hidden border-2 border-[#D7FF2F] shadow-[0_0_25px_rgba(215,255,47,0.5)] pointer-events-none z-50 w-28 h-28"
+            className="absolute rounded-xl overflow-hidden border-2 border-[var(--accent)] shadow-[0_0_25px_rgba(var(--accent-rgb),0.5)] pointer-events-none z-50 w-28 h-28"
             style={{
               left: 45,
               top: 45,
@@ -876,7 +877,7 @@ export default function App() {
     <div className="flex flex-col items-center justify-center h-full space-y-12 animate-fade-in z-10 relative">
       <div className="text-center space-y-4">
         <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-400 tracking-tighter">
-          NEON <span className="text-[#D7FF2F]">SNAP</span>
+          NEON <span className="text-[var(--accent)]">SNAP</span>
         </h1>
         <p className="text-zinc-400 tracking-widest text-sm">AI HAND-GESTURE PUZZLE</p>
       </div>
@@ -888,7 +889,7 @@ export default function App() {
             onClick={() => { setDifficulty(diff); playClickSound(); }}
             className={`px-6 py-3 rounded-xl border-2 font-bold tracking-wider transition-all duration-300 ${
               difficulty.id === diff.id 
-              ? 'border-[#D7FF2F] text-black bg-[#D7FF2F] shadow-[0_0_20px_rgba(215,255,47,0.4)] scale-105' 
+              ? 'border-[var(--accent)] text-black bg-[var(--accent)] shadow-[0_0_20px_rgba(var(--accent-rgb),0.4)] scale-105' 
               : 'border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white bg-black/50 backdrop-blur-sm'
             }`}
           >
@@ -900,11 +901,11 @@ export default function App() {
       <div className="flex gap-6">
         <button 
           onClick={() => { setPhase('capture'); playClickSound(); }}
-          className="group relative px-8 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-[#D7FF2F]/50 transition-colors"
+          className="group relative px-8 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-[var(--accent)]/50 transition-colors"
         >
-          <div className="absolute inset-0 bg-[#D7FF2F]/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+          <div className="absolute inset-0 bg-[var(--accent)]/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
           <div className="relative flex items-center gap-3 text-white font-semibold">
-            <Play size={20} className="text-[#D7FF2F]" />
+            <Play size={20} className="text-[var(--accent)]" />
             START GAME
           </div>
         </button>
@@ -925,11 +926,11 @@ export default function App() {
       <div className="bg-[#111] border border-zinc-800 rounded-3xl w-full flex flex-col p-8 shadow-2xl relative overflow-hidden backdrop-blur-xl">
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-3">
-            <List className="text-[#D7FF2F]" size={28} />
+            <List className="text-[var(--accent)]" size={28} />
             <h2 className="text-3xl font-black tracking-widest text-white">LEADERBOARD</h2>
           </div>
-          <div className="flex items-center gap-2 border border-[#D7FF2F]/30 bg-[#D7FF2F]/5 rounded-full px-4 py-1.5 text-xs text-[#D7FF2F] font-bold">
-            <div className="w-2 h-2 rounded-full bg-[#D7FF2F] animate-pulse" />
+          <div className="flex items-center gap-2 border border-[var(--accent)]/30 bg-[var(--accent)]/5 rounded-full px-4 py-1.5 text-xs text-[var(--accent)] font-bold">
+            <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
             LIVE
           </div>
         </div>
@@ -945,9 +946,9 @@ export default function App() {
           {leaderboard.filter(e => e.difficulty === difficulty.id).slice(0,10).map((entry, idx) => (
             <div 
               key={entry.id || idx} 
-              className={`grid grid-cols-5 items-center py-4 px-4 rounded-xl transition-colors ${entry.playerName.includes('YOU') ? 'bg-[#D7FF2F]/10 border border-[#D7FF2F]/30' : 'hover:bg-white/5 border border-transparent'}`}
+              className={`grid grid-cols-5 items-center py-4 px-4 rounded-xl transition-colors ${entry.playerName.includes('YOU') ? 'bg-[var(--accent)]/10 border border-[var(--accent)]/30' : 'hover:bg-white/5 border border-transparent'}`}
             >
-              <div className={`font-black text-lg ${idx < 3 ? 'text-[#D7FF2F]' : 'text-zinc-600'}`}>
+              <div className={`font-black text-lg ${idx < 3 ? 'text-[var(--accent)]' : 'text-zinc-600'}`}>
                 #{idx + 1}
               </div>
               <div className="col-span-2 font-bold tracking-wide text-zinc-200 truncate pr-4">
@@ -956,7 +957,7 @@ export default function App() {
               <div className="text-xs text-zinc-500 font-mono uppercase">
                 {entry.difficulty}
               </div>
-              <div className="text-right text-[#D7FF2F] font-mono font-bold text-lg">
+              <div className="text-right text-[var(--accent)] font-mono font-bold text-lg">
                 {formatTime(entry.completionTime)}
               </div>
             </div>
@@ -977,7 +978,7 @@ export default function App() {
            </div>
           <button 
             onClick={() => { setPhase('menu'); playResetSound(); }}
-            className="bg-[#D7FF2F] text-black font-black uppercase tracking-wider py-3 px-8 rounded-xl hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all flex items-center gap-2 text-sm"
+            className="bg-[var(--accent)] text-black font-black uppercase tracking-wider py-3 px-8 rounded-xl hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all flex items-center gap-2 text-sm"
           >
             <RotateCcw size={16} />
             Back to Menu
@@ -988,17 +989,17 @@ export default function App() {
   );
 
   return (
-    <div className="relative w-full h-screen bg-zinc-950 font-sans overflow-hidden text-white selection:bg-[#D7FF2F] selection:text-black flex items-center justify-center">
+    <div className="relative w-full h-screen bg-zinc-950 font-sans overflow-hidden text-white selection:bg-[var(--accent)] selection:text-black flex items-center justify-center">
       {/* Background elements */}
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#D7FF2F] rounded-full blur-[150px] mix-blend-screen opacity-30 animate-pulse"></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[var(--accent)] rounded-full blur-[150px] mix-blend-screen opacity-30 animate-pulse"></div>
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-900 rounded-full blur-[150px] mix-blend-screen opacity-20"></div>
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSJyZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0wIDQwaDQwVjBIMHoiLz48L2c+PC9zdmc+')]"></div>
       </div>
 
       {!mpLoaded && phase === 'menu' && (
         <div className="absolute inset-0 z-50 bg-zinc-950 flex flex-col items-center justify-center space-y-4">
-          <div className="w-12 h-12 border-4 border-zinc-800 border-t-[#D7FF2F] rounded-full animate-spin"></div>
+          <div className="w-12 h-12 border-4 border-zinc-800 border-t-[var(--accent)] rounded-full animate-spin"></div>
           <p className="text-zinc-500 font-mono text-sm tracking-widest animate-pulse">INITIALIZING AI ENGINE...</p>
         </div>
       )}
@@ -1036,7 +1037,7 @@ export default function App() {
            {phase === 'solve' && (
              <div className="flex flex-col items-center">
                <div className="flex items-center gap-2 bg-[#111]/80 backdrop-blur-md border border-zinc-800 px-6 py-2 rounded-full shadow-lg">
-                 <Clock size={16} className={isTimerRunning ? 'text-[#D7FF2F] animate-pulse' : 'text-zinc-500'} />
+                 <Clock size={16} className={isTimerRunning ? 'text-[var(--accent)] animate-pulse' : 'text-zinc-500'} />
                  <span className={`font-mono text-xl font-bold tracking-wider ${isTimerRunning ? 'text-white' : 'text-zinc-500'}`}>
                    {formatTime(timer)}
                  </span>
@@ -1047,19 +1048,19 @@ export default function App() {
            <div className="bg-[#111]/80 backdrop-blur-md border border-zinc-800 rounded-xl p-4 text-xs font-mono w-64 shadow-2xl">
              {phase === 'capture' ? (
                <>
-                 <div className="text-[#D7FF2F] font-bold mb-2 tracking-widest flex items-center gap-2">
+                 <div className="text-[var(--accent)] font-bold mb-2 tracking-widest flex items-center gap-2">
                    <Target size={14} /> PHASE 1: CAPTURE
                  </div>
                  <ol className="text-zinc-400 space-y-2 list-decimal pl-4">
                    <li>Position yourself in frame.</li>
                    <li>Show both hands to the camera.</li>
                    <li><strong className="text-white">Pinch BOTH hands</strong> simultaneously to snap a photo.</li>
-                   <li><span className="text-xs text-[#D7FF2F] block mt-1">Or tap the "Capture Frame" button below to bypass gesture.</span></li>
+                   <li><span className="text-xs text-[var(--accent)] block mt-1">Or tap the "Capture Frame" button below to bypass gesture.</span></li>
                  </ol>
                </>
              ) : (
                <>
-                 <div className="text-[#D7FF2F] font-bold mb-2 tracking-widest flex items-center gap-2">
+                 <div className="text-[var(--accent)] font-bold mb-2 tracking-widest flex items-center gap-2">
                    <Crosshair size={14} /> PHASE 2: SOLVE
                  </div>
                  <ol className="text-zinc-400 space-y-2 list-decimal pl-4">
@@ -1096,7 +1097,7 @@ export default function App() {
                 <button
                   onClick={handleManualCapture}
                   disabled={!isReady}
-                  className="px-6 py-3 rounded-xl bg-[#D7FF2F] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all disabled:opacity-50 flex items-center gap-2 shadow-[0_0_20px_rgba(215,255,47,0.4)]"
+                  className="px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all disabled:opacity-50 flex items-center gap-2 shadow-[0_0_20px_rgba(var(--accent-rgb),0.4)]"
                 >
                   <Camera size={16} />
                   Capture Frame (Manual)
@@ -1109,11 +1110,11 @@ export default function App() {
                 <div className="flex flex-col items-center space-y-4">
                   <div className="w-32 h-32 rounded-full border-4 border-zinc-800 flex items-center justify-center relative">
                      <svg className="absolute inset-0 transform -rotate-90 w-full h-full">
-                       <circle cx="64" cy="64" r="60" stroke="#D7FF2F" strokeWidth="8" fill="none" strokeDasharray="377" strokeDashoffset={377 - (377 * captureProgress) / 100} className="transition-all duration-100 ease-linear" />
+                       <circle cx="64" cy="64" r="60" stroke="var(--accent)" strokeWidth="8" fill="none" strokeDasharray="377" strokeDashoffset={377 - (377 * captureProgress) / 100} className="transition-all duration-100 ease-linear" />
                      </svg>
-                     <Target className="text-[#D7FF2F] animate-pulse" size={40} />
+                     <Target className="text-[var(--accent)] animate-pulse" size={40} />
                   </div>
-                  <p className="font-mono text-[#D7FF2F] font-bold tracking-widest">HOLD SNAP...</p>
+                  <p className="font-mono text-[var(--accent)] font-bold tracking-widest">HOLD SNAP...</p>
                 </div>
              </div>
           )}
@@ -1157,7 +1158,7 @@ export default function App() {
                         stiffness: 300,
                         damping: 24
                       }}
-                      className={`absolute overflow-hidden group cursor-pointer border ${isDragged ? 'border-[#D7FF2F] z-20 shadow-[0_0_20px_rgba(215,255,47,0.4)]' : 'border-transparent z-10'}`}
+                      className={`absolute overflow-hidden group cursor-pointer border ${isDragged ? 'border-[var(--accent)] z-20 shadow-[0_0_20px_rgba(var(--accent-rgb),0.4)]' : 'border-transparent z-10'}`}
                       style={{
                         width: `calc(${widthPct}% - 2px)`,
                         height: `calc(${heightPct}% - 2px)`,
@@ -1206,13 +1207,13 @@ export default function App() {
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="w-full max-w-md bg-[#09090b] border border-[#D7FF2F]/40 p-6 rounded-2xl flex flex-col relative shadow-[0_0_50px_rgba(215,255,47,0.15)] font-mono text-white"
+              className="w-full max-w-md bg-[#09090b] border border-[var(--accent)]/40 p-6 rounded-2xl flex flex-col relative shadow-[0_0_50px_rgba(var(--accent-rgb),0.15)] font-mono text-white"
             >
               {/* Glow Accent */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#D7FF2F]/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-24 h-24 bg-[var(--accent)]/10 rounded-full blur-2xl pointer-events-none" />
 
               <div className="text-center mb-6">
-                <div className="inline-flex p-3 rounded-full bg-[#D7FF2F]/10 border border-[#D7FF2F]/30 text-[#D7FF2F] mb-3 animate-bounce">
+                <div className="inline-flex p-3 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/30 text-[var(--accent)] mb-3 animate-bounce">
                   <Check className="w-8 h-8" />
                 </div>
                 <h3 className="text-2xl font-black tracking-widest text-white">
@@ -1235,7 +1236,7 @@ export default function App() {
                   <span className="text-[10px] text-gray-500 font-bold uppercase">
                     DIFFICULTY
                   </span>
-                  <span className="text-xl font-black text-[#D7FF2F] mt-0.5 uppercase">{difficulty.id}</span>
+                  <span className="text-xl font-black text-[var(--accent)] mt-0.5 uppercase">{difficulty.id}</span>
                 </div>
               </div>
 
@@ -1252,13 +1253,13 @@ export default function App() {
                     placeholder="SOLVER_ONE"
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    className="w-full bg-white/5 border border-white/15 focus:border-[#D7FF2F] px-4 py-3 rounded-xl outline-none transition-colors uppercase font-bold tracking-wider text-center text-[#D7FF2F] text-lg focus:shadow-[0_0_15px_rgba(215,255,47,0.15)]"
+                    className="w-full bg-white/5 border border-white/15 focus:border-[var(--accent)] px-4 py-3 rounded-xl outline-none transition-colors uppercase font-bold tracking-wider text-center text-[var(--accent)] text-lg focus:shadow-[0_0_15px_rgba(var(--accent-rgb),0.15)]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#D7FF2F] text-black font-black uppercase tracking-[0.2em] text-xs shadow-[0_0_20px_rgba(215,255,47,0.3)] hover:shadow-[0_0_30px_rgba(215,255,47,0.45)] transition-all"
+                  className="w-full py-4 rounded-xl bg-[var(--accent)] text-black font-black uppercase tracking-[0.2em] text-xs shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.45)] transition-all"
                 >
                   UPLOAD STATS TO GRID
                 </button>

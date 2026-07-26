@@ -28,8 +28,8 @@ export const Leaderboard: React.FC = () => {
         className="flex flex-col items-center gap-2 mb-8 text-center"
       >
         <div className="flex items-center gap-3">
-          <Award className="w-10 h-10 text-[#D7FF2F] filter drop-shadow-[0_0_8px_#D7FF2F]" />
-          <h1 className="text-4xl md:text-5xl font-black tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-[#D7FF2F]">
+          <Award className="w-10 h-10 text-[var(--accent)] filter drop-shadow-[0_0_8px_var(--accent)]" />
+          <h1 className="text-4xl md:text-5xl font-black tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-[var(--accent)]">
             LEADERBOARD
           </h1>
         </div>
@@ -47,7 +47,7 @@ export const Leaderboard: React.FC = () => {
             }}
             className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase transition-all tracking-wider ${
               filter === diff
-                ? 'bg-[#D7FF2F] text-black shadow-[0_0_15px_rgba(215,255,47,0.4)]'
+                ? 'bg-[var(--accent)] text-black shadow-[0_0_15px_rgba(var(--accent-rgb),0.4)]'
                 : 'text-gray-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -63,7 +63,7 @@ export const Leaderboard: React.FC = () => {
         className="bg-[#0c0c0e]/90 border border-white/10 rounded-2xl w-full max-w-3xl flex flex-col p-6 shadow-2xl relative overflow-hidden backdrop-blur-md"
       >
         {/* Glow accent */}
-        <div className="absolute -top-24 -left-24 w-48 h-48 bg-[#D7FF2F]/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-48 h-48 bg-[var(--accent)]/5 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
 
         {/* Live HUD Header */}
@@ -97,12 +97,12 @@ export const Leaderboard: React.FC = () => {
           ) : (
             filteredEntries.map((entry, idx) => {
               const rankColor = 
-                idx === 0 ? 'text-[#D7FF2F]' :
+                idx === 0 ? 'text-[var(--accent)]' :
                 idx === 1 ? 'text-cyan-400' :
                 idx === 2 ? 'text-purple-400' : 'text-gray-400';
 
               const rankGlow =
-                idx === 0 ? 'drop-shadow-[0_0_6px_rgba(215,255,47,0.5)]' :
+                idx === 0 ? 'drop-shadow-[0_0_6px_var(--accent)]' :
                 idx === 1 ? 'drop-shadow-[0_0_6px_rgba(34,211,238,0.5)]' :
                 idx === 2 ? 'drop-shadow-[0_0_6px_rgba(192,132,252,0.5)]' : '';
 
@@ -126,7 +126,7 @@ export const Leaderboard: React.FC = () => {
                   
                   <div className="col-span-4 pl-4 font-bold tracking-widest text-white/90 truncate flex items-center gap-1.5">
                     {entry.playerName}
-                    {idx === 0 && <span className="text-[9px] bg-[#D7FF2F]/10 border border-[#D7FF2F]/30 text-[#D7FF2F] px-1 rounded">GOAT</span>}
+                    {idx === 0 && <span className="text-[9px] bg-[var(--accent)]/10 border border-[var(--accent)]/30 text-[var(--accent)] px-1 rounded">GOAT</span>}
                   </div>
                   
                   <div className="col-span-2 text-center text-xs">
@@ -144,7 +144,7 @@ export const Leaderboard: React.FC = () => {
                     {formatTime(entry.completionTime)}
                   </div>
                   
-                  <div className="col-span-2 text-right pr-4 text-[#D7FF2F] font-black text-sm tracking-wider flex items-center justify-end gap-1">
+                  <div className="col-span-2 text-right pr-4 text-[var(--accent)] font-black text-sm tracking-wider flex items-center justify-end gap-1">
                     <Zap className="w-3.5 h-3.5 text-yellow-400" />
                     {entry.score}
                   </div>
@@ -155,7 +155,7 @@ export const Leaderboard: React.FC = () => {
                         playClickSound();
                         setActiveReplay(entry);
                       }}
-                      className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-[#D7FF2F] hover:border-[#D7FF2F]/40 hover:bg-[#D7FF2F]/5 transition-all"
+                      className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-[var(--accent)] hover:border-[var(--accent)]/40 hover:bg-[var(--accent)]/5 transition-all"
                       title="Watch Replay Run"
                     >
                       <Film className="w-4 h-4" />
@@ -171,7 +171,7 @@ export const Leaderboard: React.FC = () => {
         <div className="mt-8 flex justify-center border-t border-white/10 pt-6">
           <button
             onClick={handleBack}
-            className="group px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D7FF2F] to-[#c2e62a] text-black font-black tracking-widest hover:shadow-[0_0_25px_rgba(215,255,47,0.5)] active:scale-95 transition-all flex items-center gap-2 text-sm"
+            className="group px-8 py-3.5 rounded-full bg-gradient-to-r from-[var(--accent)] to-[#c2e62a] text-black font-black tracking-widest hover:shadow-[0_0_25px_rgba(var(--accent-rgb),0.5)] active:scale-95 transition-all flex items-center gap-2 text-sm"
           >
             <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
             RETURN TO BASE
@@ -381,7 +381,7 @@ const ReplayModal: React.FC<ReplayModalProps> = ({ entry, onClose }) => {
             REPLAY DECRYPTOR ONLINE
           </div>
           <h2 className="text-xl font-bold tracking-wider">
-            RUN FOR PLAYER: <span className="text-[#D7FF2F]">{entry.playerName}</span>
+            RUN FOR PLAYER: <span className="text-[var(--accent)]">{entry.playerName}</span>
           </h2>
           <p className="text-[10px] text-gray-500 mt-1 uppercase">
             Difficulty: {entry.difficulty} • Move count: {entry.moveHistory.length} • Time: {entry.completionTime}s
@@ -392,7 +392,7 @@ const ReplayModal: React.FC<ReplayModalProps> = ({ entry, onClose }) => {
         <div className="w-full flex items-center justify-center bg-black/40 border border-white/5 rounded-xl p-4 aspect-[4/3] max-w-[480px] mx-auto relative overflow-hidden">
           {pieces.length === 0 ? (
             <div className="text-xs text-gray-500 flex items-center gap-2">
-              <span className="w-4 h-4 border-2 border-t-transparent border-[#D7FF2F] rounded-full animate-spin" />
+              <span className="w-4 h-4 border-2 border-t-transparent border-[var(--accent)] rounded-full animate-spin" />
               CONSTRUCTING MATRIX SLICES...
             </div>
           ) : (
@@ -440,7 +440,7 @@ const ReplayModal: React.FC<ReplayModalProps> = ({ entry, onClose }) => {
           </div>
           <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden border border-white/10">
             <motion.div
-              className="bg-emerald-400 h-full shadow-[0_0_10px_#10B981]"
+              className="bg-emerald-400 h-full shadow-[0_0_10px_var(--success)]"
               initial={{ width: 0 }}
               animate={{ width: `${(currentMoveIdx / entry.moveHistory.length) * 100}%` }}
               transition={{ duration: 0.1 }}
@@ -465,7 +465,7 @@ const ReplayModal: React.FC<ReplayModalProps> = ({ entry, onClose }) => {
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5 text-[#D7FF2F]" />
+                  <Play className="w-3.5 h-3.5 text-[var(--accent)]" />
                   PLAY
                 </>
               )}
@@ -492,7 +492,7 @@ const ReplayModal: React.FC<ReplayModalProps> = ({ entry, onClose }) => {
                 }}
                 className={`w-8 py-1 rounded text-[10px] font-black tracking-wider transition-all ${
                   speed === s
-                    ? 'bg-[#D7FF2F] text-black'
+                    ? 'bg-[var(--accent)] text-black'
                     : 'bg-white/5 text-gray-400 hover:text-white'
                 }`}
               >
